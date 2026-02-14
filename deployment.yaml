@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spring-boot-deployment-demo
+spec:
+  replicas: 2 # We want two copies of our app for high availability
+  selector:
+    matchLabels:
+      app: spring-boot-api
+  template:
+    metadata:
+      labels:
+        app: spring-boot-api
+    spec:
+      containers:
+      - name: spring-boot-container
+        image: spring-boot-app-demo # The name of your Docker image
+        imagePullPolicy: Never # Tells K8s to look locally, not on Docker Hub
+        ports:
+        - containerPort: 8080
